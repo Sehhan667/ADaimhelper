@@ -216,6 +216,10 @@ public class AimConfig {
                 if (read != null) {
                     cfg = read;
                 }
+                // 手工改过 json 时可能是 null，兜一下
+                if (cfg.customItems == null) {
+                    cfg.customItems = new ArrayList<>();
+                }
                 lastModified = Files.getLastModifiedTime(p).toMillis();
             } catch (IOException | JsonSyntaxException e) {
                 logger.warn("[aimhelper] 配置读取失败，使用默认值", e);

@@ -235,6 +235,9 @@ public final class AimEngine {
         if (cfg == null) {
             return false;
         }
+        if (cfg.customItems == null) {
+            return false;
+        }
         Identifier id = BuiltInRegistries.ITEM.getKey(item);
         return id != null && cfg.customItems.contains(id.toString());
     }
@@ -253,6 +256,9 @@ public final class AimEngine {
             return false;
         }
         String key = id.toString();
+        if (cfg.customItems == null) {
+            cfg.customItems = new java.util.ArrayList<>();
+        }
         if (!cfg.customItems.contains(key)) {
             cfg.customItems.add(key);
         }
