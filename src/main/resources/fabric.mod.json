@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "aimhelper",
+	"version": "${version}",
+	"name": "Aim Helper",
+	"description": "Client-side aim assistance: magnetic pull, input damping and projectile lead, tuned for touch controls.",
+	"authors": [
+		"Aimhelper"
+	],
+	"license": "MIT",
+	"icon": "assets/aimhelper/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.aimhelper.AimHelperClient"
+		],
+		"modmenu": [
+			"dev.aimhelper.integration.AimHelperModMenu"
+		]
+	},
+	"mixins": [
+		{
+			"config": "aimhelper.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	}
+}
