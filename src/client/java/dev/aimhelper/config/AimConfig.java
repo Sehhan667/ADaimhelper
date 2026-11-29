@@ -15,7 +15,7 @@ import java.util.List;
 
 /**
  * 配置文件。字段全部 public，直接序列化成 json，方便手机上改。
- * 文件位置： .minecraft/config/aimhelper.json
+ * 文件位置： .minecraft/config/suger100mod.json（首次会自动把旧的 aimhelper.json 迁过来）
  */
 public class AimConfig {
 
@@ -206,12 +206,17 @@ public class AimConfig {
     private static long lastModified = -1L;
 
     public static AimConfig load(Logger logger) {
-        Path p = FabricLoader.getInstance().getConfigDir().resolve("aimhelper.json");
+        Path dir = FabricLoader.getInstance().getConfigDir();
+        Path p = dir.resolve("suger100mod.json");
+        Path legacy = dir.resolve("aimhelper.json");
         path = p;
+
         AimConfig cfg = new AimConfig();
-        if (Files.exists(p)) {
+        // 改名前的老配置：读出来再写进新文件，免得调好的参数白调
+        Path readFrom = Files.exists(p) ? p : (Files.exists(legacy) ? legacy : null);
+        if (readFrom != null) {
             try {
-                String json = Files.readString(p, StandardCharsets.UTF_8);
+                String json = Files.readString(readFrom, StandardCharsets.UTF_8);
                 AimConfig read = GSON.fromJson(json, AimConfig.class);
                 if (read != null) {
                     cfg = read;
@@ -220,9 +225,11 @@ public class AimConfig {
                 if (cfg.customItems == null) {
                     cfg.customItems = new ArrayList<>();
                 }
-                lastModified = Files.getLastModifiedTime(p).toMillis();
+                if (readFrom.equals(legacy)) {
+                    logger.info("[suger100mod] 已从旧配置 aimhelper.json 迁移到 suger100mod.json");
+                }
             } catch (IOException | JsonSyntaxException e) {
-                logger.warn("[aimhelper] 配置读取失败，使用默认值", e);
+                logger.warn("[suger100mod] 配置读取失败，使用默认值", e);
             }
         }
         cfg.save(logger);
@@ -238,7 +245,7 @@ public class AimConfig {
             Files.writeString(path, GSON.toJson(this), StandardCharsets.UTF_8);
             lastModified = Files.getLastModifiedTime(path).toMillis();
         } catch (IOException e) {
-            logger.warn("[aimhelper] 配置写入失败", e);
+            logger.warn("[suger100mod] 配置写入失败", e);
         }
     }
 

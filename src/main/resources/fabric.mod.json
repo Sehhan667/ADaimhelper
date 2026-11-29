@@ -1,14 +1,14 @@
 {
 	"schemaVersion": 1,
-	"id": "aimhelper",
+	"id": "suger100mod",
 	"version": "${version}",
-	"name": "Aim Helper",
-	"description": "Client-side aim assistance: magnetic pull, input damping and projectile lead, tuned for touch controls.",
+	"name": "AD的妙妙模组",
+	"description": "AD 的妙妙模组：客户端辅助瞄准（吸附 / 阻尼 / 预判 / 手持物品规则），手感面向触屏调过。",
 	"authors": [
-		"Aimhelper"
+		"AD"
 	],
 	"license": "MIT",
-	"icon": "assets/aimhelper/icon.png",
+	"icon": "assets/suger100mod/icon.png",
 	"environment": "client",
 	"entrypoints": {
 		"client": [
@@ -20,7 +20,7 @@
 	},
 	"mixins": [
 		{
-			"config": "aimhelper.client.mixins.json",
+			"config": "suger100mod.client.mixins.json",
 			"environment": "client"
 		}
 	],

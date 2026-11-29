@@ -28,7 +28,7 @@ public class ItemRuleScreen extends Screen {
     private int rowH = 20;
 
     public ItemRuleScreen(Screen parent) {
-        super(Component.literal("Aim Helper · 物品规则"));
+        super(Component.literal("AD的妙妙模组 · 物品规则"));
         this.parent = parent;
     }
 

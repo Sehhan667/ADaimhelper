@@ -1,4 +1,6 @@
-# Aim Helper — Minecraft Java 26.3 / Fabric 客户端辅助瞄准
+# AD的妙妙模组 — Minecraft Java 26.3 / Fabric 客户端辅助瞄准
+
+> 内部自用，不做公开分发。mod id `suger100mod`。
 
 给手机端（PojavLauncher 之类）玩 Java 版的朋友做的客户端辅助瞄准。思路对标《三角洲行动》手机版那一套：
 **准心吸附 + 滑屏阻尼 + 目标预判**，全部在客户端算，不碰服务端。
@@ -12,7 +14,7 @@
 **开关快捷键：`K`**，**设置界面：`J`**（都能在「选项 → 控制 → 按键绑定 → 杂项」里改）。
 按 K 后聊天栏会打一行 `[AimHelper] 辅助瞄准：开/关`，同时把 `enabled` 写回配置文件，下次启动保持。
 
-**装了 ModMenu 的话**，模组列表里 Aim Helper 会有「配置」按钮，打开的就是同一个界面（`J` 打开的那一屏）：
+**装了 ModMenu 的话**，模组列表里「AD的妙妙模组」会有「配置」按钮，打开的就是同一个界面（`J` 打开的那一屏）：
 两列 6 行，滑块直接拖动即时生效，点「完成」落盘。没装 ModMenu 也完全能用，只是走 `J` 键那条路。
 界面尺寸按屏幕实时算（列宽/行距自适应），手机竖屏和小窗口都不会顶出去。
 
@@ -130,7 +132,7 @@ factor = 1 - (1 - dampingStrength) · (1 - err/zone) · clamp(滑屏速度 / dam
 
 ## 五、参数怎么调
 
-配置文件：`.minecraft/config/aimhelper.json`（改完 2 秒内自动热重载，不用重启；手机上用文件管理器改就行）
+配置文件：`.minecraft/config/suger100mod.json`（改完 2 秒内自动热重载，不用重启；手机上用文件管理器改就行）
 界面里有 **预设：轻 / 中 / 强** 三档，先选一档再微调单项最省事。默认落在「中」。
 
 | 档位 | 吸附速度 | 锥角 | 贴上速度 | 逃逸阈值 | 阻尼 | 距离 |
@@ -175,18 +177,18 @@ factor = 1 - (1 - dampingStrength) · (1 - err/zone) · clamp(滑屏速度 / dam
 ```bash
 # JDK 25（26.3 要求），Gradle 9.8.2 由 wrapper 自带
 ./gradlew build
-# 产物：build/libs/aimhelper-1.0.0.jar
+# 产物：build/libs/suger100mod-1.1.0.jar
 ```
 
 安装（本机已装好，路径如下）：
 - 实例：`D:\Games\HMCL\.minecraft\versions\26.3`（HMCL 版本隔离实例）
-- 已放入：`versions\26.3\mods\aimhelper-1.0.0.jar`，Fabric API 用的是实例里已有的 `fabric-api-0.165.2+26.3.jar`
-- 配置文件首次进游戏生成：`versions\26.3\config\aimhelper.json`
+- 已放入：`versions\26.3\mods\suger100mod-1.1.0.jar`，Fabric API 用的是实例里已有的 `fabric-api-0.165.2+26.3.jar`
+- 配置文件首次进游戏生成：`versions\26.3\config\suger100mod.json`（旧的 `aimhelper.json` 会自动迁移过去）
 
 装到手机（PojavLauncher 之类）：
 1. 手机装 Fabric Loader 对应 `26.3`（新建实例，版本选 26.3，装 Fabric）；
-2. 把 `aimhelper-1.0.0.jar` 和对应 26.3 的 `fabric-api` 一起丢进该实例的 `mods/`；
-3. 进游戏看日志里有没有 `[aimhelper] 已加载`。
+2. 把 `suger100mod-1.1.0.jar` 和对应 26.3 的 `fabric-api` 一起丢进该实例的 `mods/`；
+3. 进游戏看日志里有没有 `[suger100mod] 已加载`。
 
 ---
 
@@ -195,5 +197,5 @@ factor = 1 - (1 - dampingStrength) · (1 - err/zone) · clamp(滑屏速度 / dam
 - 只处理"视角"，不处理"服务端弹道"：箭矢的实际飞行方向仍由服务端按你开火那一 tick 的视角算，
   所以预判是"提前把视角放到位"，不是"改写子弹"。
 - 不处理自动开火，也不做 HUD 高亮。
-- 没有游戏内 GUI：只有 `K` 一个开关，其余参数改 `aimhelper.json`，这样不用碰 26.3 那套刚重写过的渲染 API。
-- 个别启动器把触控层做成 `Screen`，会让 mod 认为"开着界面"而暂停；如果真遇到，先在日志里看 `[aimhelper]` 有没有打出来。
+- 界面只有两页（主设置 + 物品规则），更细的参数（提前量上限、阻尼生效速度门限等）仍然要改 `suger100mod.json`。
+- 个别启动器把触控层做成 `Screen`，会让 mod 认为"开着界面"而暂停；如果真遇到，先在日志里看 `[suger100mod]` 有没有打出来。

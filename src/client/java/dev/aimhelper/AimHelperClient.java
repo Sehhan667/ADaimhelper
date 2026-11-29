@@ -25,12 +25,12 @@ public class AimHelperClient implements ClientModInitializer {
         AimEngine.setConfig(config);
 
         toggleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.aimhelper.toggle",
+                "key.suger100mod.toggle",
                 InputConstants.KEY_K,
                 KeyMapping.Category.MISC));
 
         configKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.aimhelper.config",
+                "key.suger100mod.config",
                 InputConstants.KEY_J,
                 KeyMapping.Category.MISC));
 
@@ -45,7 +45,7 @@ public class AimHelperClient implements ClientModInitializer {
             AimEngine.onClientTick(client);
         });
 
-        AimHelperLog.LOGGER.info("[aimhelper] 已加载，enabled={} trigger={}", config.enabled, config.trigger);
+        AimHelperLog.LOGGER.info("[suger100mod] 已加载，enabled={} trigger={}", config.enabled, config.trigger);
     }
 
     private static void toggle(Minecraft client) {
@@ -57,8 +57,8 @@ public class AimHelperClient implements ClientModInitializer {
         cfg.save(AimHelperLog.LOGGER);
         if (client.player != null) {
             client.player.sendSystemMessage(Component.literal(
-                    cfg.enabled ? "§a[AimHelper] 辅助瞄准：开" : "§c[AimHelper] 辅助瞄准：关"));
+                    cfg.enabled ? "§a[妙妙] 辅助瞄准：开" : "§c[妙妙] 辅助瞄准：关"));
         }
-        AimHelperLog.LOGGER.info("[aimhelper] 手动切换 enabled={}", cfg.enabled);
+        AimHelperLog.LOGGER.info("[suger100mod] 手动切换 enabled={}", cfg.enabled);
     }
 }

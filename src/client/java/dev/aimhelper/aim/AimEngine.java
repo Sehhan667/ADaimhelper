@@ -97,7 +97,7 @@ public final class AimEngine {
         }
         if (++tickCounter % 40 == 0 && AimConfig.hasExternalChange()) {
             setConfig(AimConfig.load(AimHelperLog.LOGGER));
-            AimHelperLog.LOGGER.info("[aimhelper] 配置已热重载");
+            AimHelperLog.LOGGER.info("[suger100mod] 配置已热重载");
         }
 
         LocalPlayer player = mc.player;
@@ -122,7 +122,7 @@ public final class AimEngine {
         }
         target = selectTarget(player, level);
         if (cfg.debugLog && target != null) {
-            AimHelperLog.LOGGER.info("[aimhelper] target={} err={}",
+            AimHelperLog.LOGGER.info("[suger100mod] target={} err={}",
                     target.getName().getString(), String.format("%.2f", currentErrDeg));
         }
     }

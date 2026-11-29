@@ -19,7 +19,7 @@ loom {
 	splitEnvironmentSourceSets()
 
 	mods {
-		"aimhelper" {
+		"suger100mod" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
 		}

@@ -37,7 +37,7 @@ public class AimConfigScreen extends Screen {
     private int totalW = 340;
 
     public AimConfigScreen(Screen parent) {
-        super(Component.literal("Aim Helper · 辅助瞄准"));
+        super(Component.literal("AD的妙妙模组 · 辅助瞄准"));
         this.parent = parent;
     }
 
@@ -132,11 +132,11 @@ public class AimConfigScreen extends Screen {
                         return;
                     }
                     if (!AimEngine.addHeldItemToWhitelist(player)) {
-                        player.sendSystemMessage(Component.literal("§c[AimHelper] 主手没有物品"));
+                        player.sendSystemMessage(Component.literal("§c[妙妙] 主手没有物品"));
                         return;
                     }
                     dirty = true;
-                    player.sendSystemMessage(Component.literal("§a[AimHelper] 已加入生效列表："
+                    player.sendSystemMessage(Component.literal("§a[妙妙] 已加入生效列表："
                             + player.getMainHandItem().getHoverName().getString()
                             + "（共 " + cfg.customItems.size() + " 个）"));
                     this.minecraft.setScreenAndShow(new AimConfigScreen(this.parent));
