@@ -57,7 +57,7 @@ public class AimHelperClient implements ClientModInitializer {
         cfg.save(AimHelperLog.LOGGER);
         if (client.player != null) {
             client.player.sendSystemMessage(Component.literal(
-                    cfg.enabled ? "§a[妙妙] 辅助瞄准：开" : "§c[妙妙] 辅助瞄准：关"));
+                    cfg.enabled ? "§a你糖不过我你信不信" : "§c我糖不过你你信不信"));
         }
         AimHelperLog.LOGGER.info("[suger100mod] 手动切换 enabled={}", cfg.enabled);
     }
